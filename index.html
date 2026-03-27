@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html class="scroll-smooth overflow-x-hidden" lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ankara Temizlik Servisi | Profesyonel Halı Yıkama & Bakım</title>
+<meta name="description" content="Ankara Temizlik Servisi, Etimesgut'ta profesyonel halı, koltuk, yorgan yıkama ve leke çıkarma hizmetleri sunar. Hijyenik, güvenilir ve uygun fiyatlı çözümler için bize ulaşın."/>
+<meta property="og:title" content="Ankara Temizlik Servisi | Profesyonel Halı Yıkama & Bakım"/>
+<meta property="og:description" content="Ankara Temizlik Servisi, Etimesgut'ta profesyonel halı, koltuk, yorgan yıkama ve leke çıkarma hizmetleri sunar. Hijyenik, güvenilir ve uygun fiyatlı çözümler için bize ulaşın."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0e1322; }
+    ::-webkit-scrollbar-thumb { background: #8b6914; border-radius: 10px; }
+
+    /* Gradient text */
+    .text-gradient-gold {
+        background: linear-gradient(135deg, #f2c36b, #d4a853, #e8c46d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Shimmer CTA */
+    @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    .btn-shimmer {
+        background: linear-gradient(110deg, #8b6914 0%, #d4a853 25%, #f2c36b 50%, #d4a853 75%, #8b6914 100%);
+        background-size: 200% 100%;
+        animation: shimmer 4s linear infinite;
+    }
+
+    /* Hero Slider */
+    .hero-slide {
+        position: absolute; inset: 0;
+        opacity: 0;
+        transition: opacity 1.2s ease-in-out;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide .slide-bg {
+        position: absolute; inset: 0;
+        background-size: cover; background-position: center;
+        animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.08); }
+    }
+    .hero-slide .slide-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(135deg, rgba(14,19,34,0.90) 0%, rgba(26,31,47,0.55) 50%, rgba(14,19,34,0.85) 100%);
+    }
+    .hero-bullet { width: 10px; height: 10px; transform: rotate(45deg); border: 1.5px solid rgba(242,195,107,0.4); background: transparent; cursor: pointer; transition: all 0.4s ease; }
+    .hero-bullet.active { background: #f2c36b; border-color: #f2c36b; box-shadow: 0 0 12px rgba(242,195,107,0.5); }
+
+    /* Reveal animations */
+    .reveal, .reveal-left, .reveal-right, .reveal-scale {
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+    }
+    .reveal { opacity: 0; transform: translate3d(0, 50px, 0); transition: opacity 1.1s cubic-bezier(0.16,1,0.3,1), transform 1.1s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-left { opacity: 0; transform: translate3d(-60px, 0, 0); transition: opacity 1.1s cubic-bezier(0.16,1,0.3,1), transform 1.1s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-right { opacity: 0; transform: translate3d(60px, 0, 0); transition: opacity 1.1s cubic-bezier(0.16,1,0.3,1), transform 1.1s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-scale { opacity: 0; transform: scale3d(0.88, 0.88, 1); transition: opacity 1.1s cubic-bezier(0.16,1,0.3,1), transform 1.1s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible {
+        opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+
+    /* Marquee */
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .marquee-track { display: flex; animation: marquee 35s linear infinite; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Parallax */
+    .parallax-section { background-attachment: fixed; background-size: cover; background-position: center; }
+    @media (max-width: 768px) { .parallax-section { background-attachment: scroll; } }
+
+    /* Pulse glow */
+    @keyframes pulse-glow { 0%,100%{box-shadow:0 0 8px rgba(242,195,107,0.3)} 50%{box-shadow:0 0 20px rgba(242,195,107,0.6)} }
+    .pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+    /* Float */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+
+    /* Card glow */
+    .card-glow { transition: transform 0.5s ease, box-shadow 0.5s ease; }
+    .card-glow:hover { box-shadow: 0 0 40px rgba(212,168,83,0.12), 0 8px 32px rgba(139,105,20,0.15); transform: translateY(-2px); }
+
+    /* Photo Marquee */
+    @keyframes photoMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .photo-marquee-track { display: flex; gap: 1.5rem; animation: photoMarquee 40s linear infinite; width: max-content; }
+    .photo-marquee-track:hover { animation-play-state: paused; }
+    .photo-marquee-item { flex-shrink: 0; width: 320px; height: 220px; overflow: hidden; border-radius: 0.5rem; position: relative; }
+    .photo-marquee-item > div { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.6s ease; }
+    .photo-marquee-item:hover > div { transform: scale(1.08); }
+
+    /* Nav link active */
+    .nav-link { position: relative; }
+    .nav-link.active { color: #f2c36b !important; font-weight: 600; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px; background: #f2c36b; transition: all 0.3s ease; transform: translateX(-50%); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* Scroll to top */
+    #scrollTopBtn { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    #scrollTopBtn.visible { opacity: 1; pointer-events: auto; }
+</style>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "surface": "#0a0f1e",
+                    "surface-dim": "#070b16",
+                    "surface-bright": "#1e2a42",
+                    "surface-container-lowest": "#080d1a",
+                    "surface-container-low": "#0f1628",
+                    "surface-container": "#141d32",
+                    "surface-container-high": "#1a2540",
+                    "surface-container-highest": "#22304f",
+                    "primary": "#f2c36b",
+                    "primary-container": "#8b6914",
+                    "on-primary": "#1a1400",
+                    "on-primary-container": "#fef3d0",
+                    "primary-fixed": "#fef3d0",
+                    "primary-fixed-dim": "#e8c46d",
+                    "secondary": "#c9a882",
+                    "secondary-container": "#6b5330",
+                    "secondary-fixed": "#f5e6d0",
+                    "secondary-fixed-dim": "#d4b896",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#f5e6d0",
+                    "tertiary": "#8ba8c8",
+                    "tertiary-container": "#3d5a7a",
+                    "tertiary-fixed": "#d8e8f5",
+                    "tertiary-fixed-dim": "#a8c4de",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#d8e8f5",
+                    "on-background": "#e8e2d6",
+                    "on-surface": "#d8d2c6",
+                    "on-surface-variant": "#9a9488",
+                    "outline": "#6a6458",
+                    "outline-variant": "#3a3428",
+                    "background": "#0a0f1e",
+                    "inverse-surface": "#e8e2d6",
+                    "inverse-on-surface": "#141d32",
+                    "error": "#f87171",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#d4a853",
+                    "surface-variant": "#1a2540"
+                },
+                fontFamily: {
+                    "headline": ["Playfair Display", "serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+                }
+            }
+        }
+    }
+</script>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/30 selection:text-on-primary overflow-x-hidden">
+
+<!-- Top Info Bar -->
+<div id="topBar" class="bg-surface-dim border-b border-outline-variant/20 py-2 text-xs z-[60] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+        <div class="flex items-center gap-6 text-on-surface-variant">
+            <a href="tel:05443938692" class="flex items-center gap-1.5 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings:'FILL' 1">call</span>
+                0544 393 86 92
+            </a>
+            <span class="hidden sm:flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings:'FILL' 1">schedule</span>
+                Pzt-Cmt: 08:30 - 19:00
+            </span>
+        </div>
+        <div class="hidden md:block text-on-surface-variant/60 italic font-headline text-xs tracking-wider">Profesyonel Halı Yıkama & Bakım</div>
+        <div class="flex items-center gap-4 text-on-surface-variant">
+            <a href="#" class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">public</span></a>
+        </div>
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav id="mainNav" class="fixed w-full z-50 transition-all duration-500" style="top:0">
+    <div class="flex justify-between items-center px-4 sm:px-6 lg:px-10 py-4 max-w-full">
+        <a href="#" class="group flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform duration-300">
+                <span class="font-headline italic font-bold text-on-primary text-xl">A</span>
+            </div>
+            <span class="text-xl sm:text-2xl font-headline italic font-bold text-gradient-gold tracking-wide">Ankara Temizlik Servisi</span>
+        </a>
+        <div class="flex items-center gap-4">
+            <div class="hidden lg:flex items-center gap-8">
+                <a class="nav-link font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#hizmetlerimiz">Hizmetlerimiz</a>
+                <a class="nav-link font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#surecimiz">Sürecimiz</a>
+                <a class="nav-link font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#hakkimizda">Hakkımızda</a>
+                <a class="nav-link font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#galeri">Galeri</a>
+                <a class="nav-link font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#yorumlar">Yorumlar</a>
+                <a class="nav-link font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary transition-colors duration-300" href="#iletisim">İletişim</a>
+            </div>
+            <a class="hidden sm:inline-flex btn-shimmer text-on-primary px-6 py-2.5 rounded-full font-medium text-sm tracking-wide shadow-lg shadow-primary/20 hover:scale-105 transition-transform duration-300" href="#iletisim">
+                Ücretsiz Keşif
+            </a>
+            <button id="mobileMenuBtn" class="lg:hidden text-primary p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden w-full px-6 pb-6 pt-2 space-y-4 bg-surface-container/95 backdrop-blur-xl border-t border-outline-variant/20">
+        <a class="nav-link block font-label text-sm uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary py-2" href="#hizmetlerimiz">Hizmetlerimiz</a>
+        <a class="nav-link block font-label text-sm uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary py-2" href="#surecimiz">Sürecimiz</a>
+        <a class="nav-link block font-label text-sm uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary py-2" href="#hakkimizda">Hakkımızda</a>
+        <a class="nav-link block font-label text-sm uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary py-2" href="#galeri">Galeri</a>
+        <a class="nav-link block font-label text-sm uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary py-2" href="#yorumlar">Yorumlar</a>
+        <a class="nav-link block font-label text-sm uppercase tracking-[0.15em] text-on-surface-variant hover:text-primary py-2" href="#iletisim">İletişim</a>
+        <a class="block btn-shimmer text-on-primary px-6 py-3 rounded-full font-medium text-sm tracking-wide text-center sm:hidden" href="#iletisim">Ücretsiz Keşif</a>
+    </div>
+</nav>
+
+<!-- Hero Slider -->
+<header class="relative h-screen min-h-[700px] max-h-[1000px] overflow-hidden" id="hero">
+    <!-- Slide 1 -->
+    <div class="hero-slide active" data-index="0">
+        <div class="slide-bg" style="background: radial-gradient(ellipse at 30% 50%, #22304f 0%, #141d32 40%, #0a0f1e 100%);"></div>
+        <div class="slide-overlay"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
+            <span class="material-symbols-outlined" style="font-size:40rem;font-variation-settings:'FILL' 0;font-weight:100">dry_cleaning</span>
+        </div>
+        <div class="relative z-10 flex items-center justify-center h-full text-center px-4">
+            <div class="max-w-3xl mx-auto">
+                <p class="font-label text-xs sm:text-sm uppercase tracking-[0.3em] text-primary mb-6">Profesyonel Halı Yıkama & Bakım</p>
+                <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95] text-on-background mb-8 tracking-wide">
+                    Halılarınız İçin<br/>
+                    <span class="text-gradient-gold italic">*Derin Temizlik*</span>
+                </h1>
+                <p class="text-on-surface-variant text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                    Ankara'nın Etimesgut bölgesinde, halılarınız ilk günkü gibi temiz ve canlı olsun diye buradayız. Uzman ekibimizle kusursuz hizmet.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                    <a class="btn-shimmer text-on-primary px-8 sm:px-10 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide shadow-xl shadow-primary/20 hover:scale-105 transition-transform duration-300" href="#iletisim">Ücretsiz Keşif</a>
+                    <a class="border border-primary/40 text-primary px-8 sm:px-10 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide hover:bg-primary/10 transition-all duration-300" href="#surecimiz">Sürecimizi Keşfedin</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-slide" data-index="1">
+        <div class="slide-bg" style="background: radial-gradient(ellipse at 70% 40%, #1a2540 0%, #0f1628 40%, #0a0f1e 100%);"></div>
+        <div class="slide-overlay"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
+            <span class="material-symbols-outlined" style="font-size:40rem;font-variation-settings:'FILL' 1;font-weight:100">local_shipping</span>
+        </div>
+        <div class="relative z-10 flex items-center justify-center h-full text-center px-4">
+            <div class="max-w-3xl mx-auto">
+                <p class="font-label text-xs sm:text-sm uppercase tracking-[0.3em] text-primary mb-6">En Yeni Teknolojiyle</p>
+                <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95] text-on-background mb-8 tracking-wide">
+                    Kusursuz Halı<br/>
+                    <span class="text-gradient-gold italic">*Temizliği*</span>
+                </h1>
+                <p class="text-on-surface-variant text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                    Son teknoloji ekipmanlarımız ve özel formüle edilmiş şampuanlarımızla halılarınız derinlemesine temizlenir, renkleri canlanır.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a class="btn-shimmer text-on-primary px-8 sm:px-10 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide shadow-xl shadow-primary/20 hover:scale-105 transition-transform duration-300" href="#iletisim">Hemen Arayın</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-slide" data-index="2">
+        <div class="slide-bg" style="background: radial-gradient(ellipse at 50% 60%, #22304f 0%, #141d32 40%, #070b16 100%);"></div>
+        <div class="slide-overlay"></div>
+        <div class="absolute inset-0 flex items-center justify-center opacity-[0.04] pointer-events-none select-none">
+            <span class="material-symbols-outlined" style="font-size:40rem;font-variation-settings:'FILL' 1;font-weight:100">verified</span>
+        </div>
+        <div class="relative z-10 flex items-center justify-center h-full text-center px-4">
+            <div class="max-w-3xl mx-auto">
+                <p class="font-label text-xs sm:text-sm uppercase tracking-[0.3em] text-primary mb-6">Hijyen ve Güvenirlik</p>
+                <h1 class="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95] text-on-background mb-8 tracking-wide">
+                    Sağlığınız İçin<br/>
+                    <span class="text-gradient-gold italic">*Öncelik*</span>
+                </h1>
+                <p class="text-on-surface-variant text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                    Anti-bakteriyel temizlik ile evinizdeki tüm kir ve mikropları uzaklaştırırken, sağlığınızı ön planda tutuyoruz.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a class="btn-shimmer text-on-primary px-8 sm:px-10 py-4 rounded-full font-semibold text-sm sm:text-base tracking-wide shadow-xl shadow-primary/20 hover:scale-105 transition-transform duration-300" href="#yorumlar">Müşteri Yorumları</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Slider Arrows -->
+    <button class="hero-arrow-left absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-outline-variant/30 bg-surface/30 backdrop-blur-sm hidden md:flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-all duration-300">
+        <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+    <button class="hero-arrow-right absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-outline-variant/30 bg-surface/30 backdrop-blur-sm hidden md:flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary/50 transition-all duration-300">
+        <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+
+    <!-- Slider Bullets -->
+    <div class="absolute bottom-28 left-1/2 -translate-x-1/2 z-20 flex gap-4">
+        <button class="hero-bullet active" data-slide="0"></button>
+        <button class="hero-bullet" data-slide="1"></button>
+        <button class="hero-bullet" data-slide="2"></button>
+    </div>
+    <!-- Stats Bar -->
+    <div class="absolute bottom-0 left-0 right-0 z-20 bg-surface-container/60 backdrop-blur-md border-t border-outline-variant/10">
+        <div class="max-w-4xl mx-auto grid grid-cols-3 divide-x divide-outline-variant/20 py-6 px-4">
+            <div class="text-center">
+                <span class="font-headline text-2xl sm:text-3xl text-primary font-bold">16+</span>
+                <span class="block text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Yıllık Tecrübe</span>
+            </div>
+            <div class="text-center">
+                <span class="font-headline text-2xl sm:text-3xl text-primary font-bold">120+</span>
+                <span class="block text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Mutlu Müşteri</span>
+            </div>
+            <div class="text-center">
+                <span class="font-headline text-2xl sm:text-3xl text-primary font-bold">4.8</span>
+                <span class="block text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Google Puanı</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Marquee -->
+<div class="py-6 bg-surface-container-low overflow-hidden border-y border-outline-variant/10">
+    <div class="marquee-track">
+        <span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Halı Yıkama</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Koltuk Yıkama</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Yorgan & Battaniye Yıkama</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Özel Leke Çıkarma</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Halı Tamiri & Overlok</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Ücretsiz Adresinizden Alım & Teslimat</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Halı Yıkama</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Koltuk Yıkama</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Yorgan & Battaniye Yıkama</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Özel Leke Çıkarma</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Halı Tamiri & Overlok</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+<span class="text-primary/40 font-headline italic text-2xl sm:text-3xl whitespace-nowrap px-8">Ücretsiz Adresinizden Alım & Teslimat</span>
+<span class="text-outline-variant text-2xl sm:text-3xl px-4">&diams;</span>
+
+    </div>
+</div>
+
+<!-- Hizmetlerimiz -->
+<section class="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-surface" id="hizmetlerimiz">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 sm:mb-20">
+            <span class="text-primary font-label text-xs uppercase tracking-[0.2em] font-semibold block mb-4 reveal">Neler Yapıyoruz?</span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-on-background tracking-wide reveal">Uzman Bakım <span class="text-gradient-gold italic">Hizmetleri</span></h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div class="group bg-surface-container-lowest p-10 rounded-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/20">
+<div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">dry_cleaning</span>
+</div>
+<h3 class="font-headline text-2xl mb-4">Halı Yıkama</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">Her tür halınız için özel yıkama teknikleri ve derinlemesine temizlik garantisi sunuyoruz.</p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<span class="text-primary font-medium">₺35/m²'den</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-10 rounded-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/20">
+<div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">weekend</span>
+</div>
+<h3 class="font-headline text-2xl mb-4">Koltuk Yıkama</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">Koltuklarınızdaki tüm kir, leke ve alerjenleri profesyonel ekipmanlarla derinlemesine temizliyoruz.</p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<span class="text-primary font-medium">₺280'den</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-10 rounded-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/20">
+<div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">bed</span>
+</div>
+<h3 class="font-headline text-2xl mb-4">Yorgan & Battaniye Yıkama</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">Yorgan ve battaniyelerinizi hijyenik koşullarda yıkayarak evlerinize temizlik ve ferahlık getiriyoruz.</p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<span class="text-primary font-medium">₺160'den</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-10 rounded-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/20">
+<div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<h3 class="font-headline text-2xl mb-4">Özel Leke Çıkarma</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">En inatçı lekeler bile uzman ekiplerimizce, halı ve kumaş yapısına zarar vermeden çıkarılır.</p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<span class="text-primary font-medium">Ücretsiz Analiz</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-10 rounded-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/20">
+<div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">history</span>
+</div>
+<h3 class="font-headline text-2xl mb-4">Halı Tamiri & Overlok</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">Yıpranmış veya hasar görmüş halılarınız için uzman ekibimizle profesyonel tamir ve overlok hizmeti sunuyoruz.</p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<span class="text-primary font-medium">Keşif Üzerine</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-10 rounded-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/5 border border-transparent hover:border-outline-variant/20">
+<div class="w-14 h-14 bg-surface-container-low rounded-full flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-3xl">local_shipping</span>
+</div>
+<h3 class="font-headline text-2xl mb-4">Ücretsiz Adresinizden Alım & Teslimat</h3>
+<p class="text-on-surface-variant mb-6 text-sm leading-relaxed">Halılarınızı Etimesgut ve çevre semtlerden kapınızdan alıyor, temizlenmiş bir şekilde teslim ediyoruz.</p>
+<div class="flex justify-between items-center pt-6 border-t border-outline-variant/10">
+<span class="text-primary font-medium">Ücretsiz</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Sürecimiz -->
+<section class="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-surface-container-low" id="surecimiz">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 sm:mb-24">
+            <span class="text-primary font-label text-xs uppercase tracking-[0.2em] font-semibold block mb-4 reveal">Nasıl Çalışıyoruz?</span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-on-background tracking-wide reveal">4 Adımda <span class="text-gradient-gold italic">Kusursuz Temizlik</span></h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+            <div class="hidden lg:block absolute top-16 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-outline-variant/30 to-transparent"></div>
+            <div class="flex flex-col items-center text-center reveal stagger-1">
+                <div class="text-6xl font-headline italic text-primary/20 mb-4">01</div>
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-3xl">local_shipping</span>
+                </div>
+                <h4 class="font-headline text-xl text-on-background mb-3">Ücretsiz Alım</h4>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Adresinizden halılarınızı özenle teslim alıyoruz.</p>
+            </div>
+            <div class="flex flex-col items-center text-center reveal stagger-2">
+                <div class="text-6xl font-headline italic text-primary/20 mb-4">02</div>
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-3xl">search</span>
+                </div>
+                <h4 class="font-headline text-xl text-on-background mb-3">Detaylı Analiz</h4>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Lif yapısı, leke türü ve boyut tespit edilir.</p>
+            </div>
+            <div class="flex flex-col items-center text-center reveal stagger-3">
+                <div class="text-6xl font-headline italic text-primary/20 mb-4">03</div>
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-3xl">dry_cleaning</span>
+                </div>
+                <h4 class="font-headline text-xl text-on-background mb-3">Profesyonel Yıkama</h4>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Halı türüne özel, dünya standartlarında ekipmanlarla yıkama.</p>
+            </div>
+            <div class="flex flex-col items-center text-center reveal stagger-4">
+                <div class="text-6xl font-headline italic text-primary/20 mb-4">04</div>
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary mb-6">
+                    <span class="material-symbols-outlined text-3xl">home</span>
+                </div>
+                <h4 class="font-headline text-xl text-on-background mb-3">Teslim & Garanti</h4>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Vakumlu paketleme ile kapınıza teslim. Memnun kalmazsanız ücretsiz tekrar.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hakkımızda -->
+<section class="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-surface" id="hakkimizda">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-20 items-center">
+        <div class="w-full lg:w-1/2 relative reveal-left">
+            <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-primary/15 via-secondary/10 to-tertiary/15 overflow-hidden relative">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary/20" style="font-size:120px;font-variation-settings:'FILL' 1">dry_cleaning</span>
+                </div>
+            </div>
+            <div class="absolute -bottom-6 -right-6 md:-right-10 bg-surface-container/90 backdrop-blur-xl p-6 rounded-2xl border border-outline-variant/10 shadow-xl">
+                <div class="text-4xl font-headline italic text-primary font-bold">16+</div>
+                <div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Yıllık Tecrübe</div>
+            </div>
+            <div class="absolute -top-8 -left-8 w-32 h-32 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-12 right-12 w-40 h-40 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+        </div>
+        <div class="w-full lg:w-1/2 reveal-right">
+            <span class="text-primary font-label text-xs uppercase tracking-[0.2em] font-semibold block mb-4">Hikayemiz</span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-on-background mb-8 tracking-wide">Ankara Temizlik Servisi Hakkında</h2>
+            <p class="text-on-surface-variant text-lg mb-6 leading-relaxed italic font-headline">
+                "Her halı bir hikaye anlatır, biz o hikayeyi yaşatıyoruz."
+            </p>
+            <p class="text-on-surface-variant text-base mb-10 leading-relaxed">
+                Etimesgut merkezli Ankara Temizlik Servisi olarak, yıllardır bölge halkına kaliteli halı ve koltuk yıkama hizmetleri sunmaktayız. Modern ekipmanlarımız ve çevre dostu temizlik ürünlerimizle, evlerinize hijyen ve ferahlık getiriyoruz.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-12 pt-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Çevre Dostu Temizlik Ürünleri</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Ücretsiz Servis İmkanı</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Deneyimli Uzman Ekip</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-medium">Leke Garanti Çözümleri</span>
+</li>
+</ul>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Photo Marquee -->
+<section class="bg-surface-dim py-10 overflow-hidden">
+<div class="photo-marquee-track">
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/10 to-surface-container-high"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">local_laundry_service</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container-high to-primary/8"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">water_drop</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/8 to-surface-container"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">cleaning_services</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container to-primary/10"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">dry_cleaning</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/10 to-surface-container-high"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">checkroom</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container-high to-primary/8"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">wash</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/8 to-surface-container"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">home_repair_service</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container to-primary/10"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">check_circle</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/10 to-surface-container-high"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">local_laundry_service</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container-high to-primary/8"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">water_drop</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/8 to-surface-container"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">cleaning_services</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container to-primary/10"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">dry_cleaning</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/10 to-surface-container-high"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">checkroom</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container-high to-primary/8"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">wash</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-br from-primary/8 to-surface-container"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">home_repair_service</span></div></div>
+<div class="photo-marquee-item"><div class="bg-gradient-to-tl from-surface-container to-primary/10"><span class="material-symbols-outlined text-4xl text-on-surface-variant/40" style="font-variation-settings:'FILL' 1">check_circle</span></div></div>
+</div>
+</section>
+
+<!-- Parallax Divider -->
+<section class="parallax-section relative h-[300px] md:h-[400px] flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, #141d32 0%, #0a0f1e 30%, #1a2540 60%, #0a0f1e 100%);">
+    <div class="absolute inset-0 bg-gradient-to-b from-surface via-transparent to-surface"></div>
+    <div class="relative z-10 text-center px-4 reveal-scale">
+        <span class="material-symbols-outlined text-primary/20 block mb-6" style="font-size:60px;font-variation-settings:'FILL' 1">diamond</span>
+        <p class="font-headline italic text-2xl sm:text-3xl md:text-4xl text-on-surface-variant/60 max-w-4xl mx-auto leading-relaxed">
+            "Temizlik sadece bir işlem değil, yaşam kalitenizi artıran bir sanattır."
+        </p>
+    </div>
+</section>
+
+<!-- Galeri -->
+<section class="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-surface-container-low" id="galeri">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-16 gap-6">
+            <div>
+                <span class="text-primary font-label text-xs uppercase tracking-[0.2em] font-semibold block mb-4 reveal">İlham Alın</span>
+                <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-on-background tracking-wide reveal">Çalışmalarımız</h2>
+            </div>
+        </div>
+        <!-- Desktop: Grid layout -->
+        <div class="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 auto-rows-[200px]">
+            <div class="row-span-2 sm:col-span-2 rounded-2xl overflow-hidden relative group cursor-pointer reveal stagger-1">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-surface-container-high to-secondary/15"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10 group-hover:text-primary/30 group-hover:scale-110 transition-all duration-700" style="font-size:80px;font-variation-settings:'FILL' 1">dry_cleaning</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                    <span class="font-headline text-xl italic text-on-background">El Dokuması Koleksiyon</span>
+                </div>
+            </div>
+            <div class="row-span-2 rounded-2xl overflow-hidden relative group cursor-pointer reveal stagger-2">
+                <div class="absolute inset-0 bg-gradient-to-br from-secondary/20 via-surface-container to-primary/10"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10 group-hover:text-primary/30 group-hover:scale-110 transition-all duration-700" style="font-size:60px;font-variation-settings:'FILL' 1">texture</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                    <span class="font-headline text-xl italic text-on-background">İpek & Kadife</span>
+                </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden relative group cursor-pointer reveal stagger-3">
+                <div class="absolute inset-0 bg-gradient-to-br from-tertiary/20 via-surface-container-high to-surface-variant"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10 group-hover:text-primary/30 group-hover:scale-110 transition-all duration-700" style="font-size:50px;font-variation-settings:'FILL' 1">weekend</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">Koltuk Bakımı</span>
+                </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden relative group cursor-pointer reveal stagger-4">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/15 via-surface-container to-tertiary/10"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10 group-hover:text-primary/30 group-hover:scale-110 transition-all duration-700" style="font-size:50px;font-variation-settings:'FILL' 1">auto_awesome</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">Leke Çıkarma</span>
+                </div>
+            </div>
+            <div class="row-span-2 rounded-2xl overflow-hidden relative group cursor-pointer reveal stagger-5">
+                <div class="absolute inset-0 bg-gradient-to-tr from-surface-variant via-primary/10 to-secondary/15"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10 group-hover:text-primary/30 group-hover:scale-110 transition-all duration-700" style="font-size:60px;font-variation-settings:'FILL' 1">history</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                    <span class="font-headline text-xl italic text-on-background">Restorasyon</span>
+                </div>
+            </div>
+            <div class="sm:col-span-2 rounded-2xl overflow-hidden relative group cursor-pointer reveal stagger-6">
+                <div class="absolute inset-0 bg-gradient-to-r from-surface-container-high via-primary/10 to-secondary/10"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10 group-hover:text-primary/30 group-hover:scale-110 transition-all duration-700" style="font-size:60px;font-variation-settings:'FILL' 1">diamond</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                    <span class="font-headline text-xl italic text-on-background">Antika Halı Bakımı</span>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile: Horizontal scroll gallery -->
+        <div class="flex sm:hidden gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide" style="-webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;">
+            <div class="snap-center flex-shrink-0 w-[280px] h-[200px] rounded-2xl overflow-hidden relative group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-surface-container-high to-secondary/15"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10" style="font-size:60px;font-variation-settings:'FILL' 1">dry_cleaning</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">El Dokuması Koleksiyon</span>
+                </div>
+            </div>
+            <div class="snap-center flex-shrink-0 w-[280px] h-[200px] rounded-2xl overflow-hidden relative group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-br from-secondary/20 via-surface-container to-primary/10"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10" style="font-size:60px;font-variation-settings:'FILL' 1">texture</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">İpek & Kadife</span>
+                </div>
+            </div>
+            <div class="snap-center flex-shrink-0 w-[280px] h-[200px] rounded-2xl overflow-hidden relative group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-br from-tertiary/20 via-surface-container-high to-surface-variant"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10" style="font-size:50px;font-variation-settings:'FILL' 1">weekend</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">Koltuk Bakımı</span>
+                </div>
+            </div>
+            <div class="snap-center flex-shrink-0 w-[280px] h-[200px] rounded-2xl overflow-hidden relative group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/15 via-surface-container to-tertiary/10"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10" style="font-size:50px;font-variation-settings:'FILL' 1">auto_awesome</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">Leke Çıkarma</span>
+                </div>
+            </div>
+            <div class="snap-center flex-shrink-0 w-[280px] h-[200px] rounded-2xl overflow-hidden relative group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-tr from-surface-variant via-primary/10 to-secondary/15"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10" style="font-size:60px;font-variation-settings:'FILL' 1">history</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">Restorasyon</span>
+                </div>
+            </div>
+            <div class="snap-center flex-shrink-0 w-[280px] h-[200px] rounded-2xl overflow-hidden relative group cursor-pointer">
+                <div class="absolute inset-0 bg-gradient-to-r from-surface-container-high via-primary/10 to-secondary/10"></div>
+                <div class="absolute inset-0 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant/10" style="font-size:60px;font-variation-settings:'FILL' 1">diamond</span></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="font-headline text-lg italic text-on-background">Antika Halı Bakımı</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Yorumlar -->
+<section class="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-surface" id="yorumlar">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 sm:mb-20">
+            <span class="text-primary font-label text-xs uppercase tracking-[0.2em] font-semibold block mb-4 reveal">Mutlu Müşterilerimiz</span>
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-on-background tracking-wide reveal">Güven Bize <span class="text-gradient-gold italic">Emanet</span></h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div class="bg-surface-container-lowest p-10 rounded-xl border-l-4 border-primary shadow-sm space-y-6 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex text-primary"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span></div>
+<p class="text-on-surface-variant italic leading-relaxed">"Ankara Temizlik Servisi'nin hizmetinden çok memnun kaldım. Halılarım ilk günkü gibi tertemiz ve mis kokulu geldi. Kesinlikle tavsiye ederim!"</p>
+<div>
+<div class="font-headline text-xl">Ayşe Yılmaz</div>
+<div class="text-xs font-label uppercase text-outline tracking-widest mt-1">5 yıldır müşterimiz</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl border-l-4 border-primary shadow-sm space-y-6 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex text-primary"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span></div>
+<p class="text-on-surface-variant italic leading-relaxed">"Etimesgut'ta aradığım kaliteyi ve hızı Ankara Temizlik Servisi'nde buldum. Koltuklarım da harika temizlendi, aldıkları puanı fazlasıyla hak ediyorlar."</p>
+<div>
+<div class="font-headline text-xl">Mehmet Can</div>
+<div class="text-xs font-label uppercase text-outline tracking-widest mt-1">3 yıldır müşterimiz</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl border-l-4 border-primary shadow-sm space-y-6 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex text-primary"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span></div>
+<p class="text-on-surface-variant italic leading-relaxed">"Profesyonel yaklaşımları ve detaylı temizlikleri sayesinde lekelere veda ettim. Herkese gözüm kapalı önerebilirim."</p>
+<div>
+<div class="font-headline text-xl">Zeynep Demir</div>
+<div class="text-xs font-label uppercase text-outline tracking-widest mt-1">2 yıldır müşterimiz</div>
+</div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="bg-gradient-to-r from-primary-container via-surface-container-highest to-secondary-container relative overflow-hidden reveal-scale">
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 50%, rgba(242,195,107,0.15), transparent 50%), radial-gradient(circle at 80% 50%, rgba(201,168,130,0.12), transparent 50%);"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center py-20 sm:py-24 px-4">
+        <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-white mb-6 tracking-wide" style="letter-spacing:0.04em">Halılarınız Ankara Temizlik Servisi ile Güvende</h2>
+        <p class="text-white/70 text-lg mb-10 max-w-2xl mx-auto">En değerli eşyalarınızdan olan halılarınız için profesyonel ve titiz bir bakım garantisi veriyoruz.</p>
+        <a class="bg-white text-primary-container px-10 sm:px-12 py-4 rounded-full font-bold text-sm sm:text-base tracking-wide hover:scale-105 transition-transform duration-300 shadow-xl inline-block" href="#iletisim">Hemen Teklif Alın</a>
+    </div>
+</section>
+
+<!-- İletişim -->
+<section class="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-surface" id="iletisim">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-20">
+        <div class="w-full lg:w-1/3 reveal-left">
+            <h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl text-on-background mb-8 tracking-wide">Atölyemizle <span class="text-gradient-gold italic">İletişime Geçin</span></h2>
+            <p class="text-on-surface-variant text-lg mb-12 leading-relaxed">Ücretsiz keşif ve fiyat teklifi için bizi arayabilirsiniz.</p>
+            <div class="space-y-8">
+                <div class="flex items-center gap-6">
+                    <div class="w-12 h-12 rounded-2xl border border-outline-variant/20 bg-surface-container flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">call</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-primary font-bold uppercase tracking-widest">Bizi Arayın</span>
+                        <span class="text-xl font-bold text-on-background block">0544 393 86 92</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-12 h-12 rounded-2xl border border-outline-variant/20 bg-surface-container flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">chat</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-primary font-bold uppercase tracking-widest">WhatsApp</span>
+                        <span class="text-xl font-bold text-on-background block">0544 393 86 92</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-12 h-12 rounded-2xl border border-outline-variant/20 bg-surface-container flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">schedule</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-primary font-bold uppercase tracking-widest">Çalışma Saatleri</span>
+                        <span class="text-xl font-bold text-on-background block">Pzt-Cmt: 08:30 - 19:00</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-12 h-12 rounded-2xl border border-outline-variant/20 bg-surface-container flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">location_on</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-primary font-bold uppercase tracking-widest">Adresimiz</span>
+                        <span class="text-xl font-bold text-on-background block">Etimesgut, Ankara</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full lg:w-2/3 bg-surface-container p-6 sm:p-8 lg:p-12 rounded-3xl border border-outline-variant/10 reveal-right">
+            <form id="appointmentForm" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-primary mb-2">Adınız Soyadınız</label>
+                    <input class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface py-3 transition-colors" placeholder="Ahmet Yılmaz" type="text"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-primary mb-2">Telefon</label>
+                    <input class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface py-3 transition-colors" placeholder="05XX XXX XX XX" type="tel"/>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-primary mb-2">Hizmet Seçin</label>
+                    <select class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface-variant py-3 transition-colors">
+                                                    <option>Halı Yıkama</option>
+                            <option>Koltuk Yıkama</option>
+                            <option>Yorgan & Battaniye Yıkama</option>
+                            <option>Özel Leke Çıkarma</option>
+                            <option>Halı Tamiri & Overlok</option>
+                            <option>Ücretsiz Adresinizden Alım & Teslimat</option>
+
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.2em] text-primary mb-2">Tarih</label>
+                        <input class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface py-3 transition-colors" type="date"/>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.2em] text-primary mb-2">Saat</label>
+                        <input class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface py-3 transition-colors" type="time"/>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-primary mb-2">Notlar</label>
+                    <textarea class="w-full bg-transparent border-0 border-b border-outline-variant/30 focus:ring-0 focus:border-primary text-on-surface py-3 transition-colors" placeholder="Halı boyutu, leke türü vb. bilgileri yazabilirsiniz..." rows="3"></textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <button class="w-full btn-shimmer text-on-primary py-5 rounded-full text-sm font-bold uppercase tracking-widest shadow-xl shadow-primary/20" type="submit">Ücretsiz Keşif Talebi Gönder</button>
+                </div>
+            </form>
+            <div class="rounded-3xl overflow-hidden shadow-2xl h-[250px] border border-outline-variant/10 relative mt-8">
+                <iframe class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700" src="https://maps.google.com/maps?q=Etimesgut%2C%20Ankara&output=embed&hl=tr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=Etimesgut%2C%20Ankara" target="_blank" class="absolute bottom-3 right-3 bg-primary-container text-white px-4 py-2 rounded-full text-xs uppercase tracking-widest hover:opacity-90 transition-all duration-500 shadow-lg flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">open_in_new</span> Haritada Aç
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-surface-dim pt-16 sm:pt-24 pb-12 px-4 sm:px-6 lg:px-8 border-t border-outline-variant/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
+        <div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center">
+                    <span class="font-headline italic font-bold text-on-primary text-base">A</span>
+                </div>
+                <span class="text-2xl font-headline italic font-bold text-gradient-gold">Ankara Temizlik Servisi</span>
+            </div>
+            <p class="text-sm text-on-surface-variant/60 mb-8 leading-relaxed">Ankara Temizlik Servisi, halı ve koltuklarınız için güvenilir, hijyenik ve çevre dostu temizlik çözümleri sunar.</p>
+            <div class="flex gap-4">
+                <a href="#" class="text-on-surface-variant hover:text-primary transition-colors text-sm uppercase tracking-widest">Facebook</a>
+            </div>
+        </div>
+        <div>
+            <h4 class="text-xs font-label uppercase tracking-widest text-primary mb-6">Hızlı Menü</h4>
+            <ul class="space-y-4">
+                <li><a class="text-on-surface-variant/60 hover:text-primary transition-colors text-sm" href="#hizmetlerimiz">Hizmetlerimiz</a></li>
+                <li><a class="text-on-surface-variant/60 hover:text-primary transition-colors text-sm" href="#surecimiz">Sürecimiz</a></li>
+                <li><a class="text-on-surface-variant/60 hover:text-primary transition-colors text-sm" href="#hakkimizda">Hakkımızda</a></li>
+                <li><a class="text-on-surface-variant/60 hover:text-primary transition-colors text-sm" href="#galeri">Galeri</a></li>
+                <li><a class="text-on-surface-variant/60 hover:text-primary transition-colors text-sm" href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-xs font-label uppercase tracking-widest text-primary mb-6">İletişim</h4>
+            <ul class="space-y-4">
+                <li><span class="text-on-surface-variant/60 text-sm">0544 393 86 92</span></li>
+                <li><span class="text-on-surface-variant/60 text-sm"></span></li>
+                <li><span class="text-on-surface-variant/60 text-sm">Etimesgut, Ankara</span></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-xs font-label uppercase tracking-widest text-primary mb-6">Bülten</h4>
+            <p class="text-sm text-on-surface-variant/60 mb-4">Bakım ipuçları ve kampanyalar için abone olun.</p>
+            <div class="relative">
+                <input class="w-full bg-surface-container border border-outline-variant/20 rounded-xl py-3 px-5 text-sm text-on-surface focus:ring-1 focus:ring-primary transition-all" placeholder="E-posta adresiniz" type="email"/>
+                <button class="absolute right-2 top-1.5 bg-gradient-to-r from-primary-container to-primary text-on-primary p-1.5 rounded-lg"><span class="material-symbols-outlined text-sm">send</span></button>
+            </div>
+            <div class="mt-8">
+                <span class="text-[10px] text-on-surface-variant/30 uppercase tracking-widest">&copy; 2026 Ankara Temizlik Servisi. Tüm Hakları Saklıdır.</span>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-on-surface-variant/30 uppercase tracking-widest">
+        <span>Designed with Precision</span>
+        <div class="flex gap-6">
+            <a class="hover:text-primary transition-colors" href="#">Gizlilik Politikası</a>
+            <a class="hover:text-primary transition-colors" href="#">KVKK Aydınlatma</a>
+            <a class="hover:text-primary transition-colors" href="#">Kullanım Şartları</a>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Button -->
+<div class="fixed bottom-8 right-8 bg-gradient-to-br from-primary to-primary-container text-on-primary p-4 rounded-full shadow-[0_0_32px_rgba(212,168,83,0.4)] hover:scale-110 hover:rotate-3 hover:shadow-[0_0_40px_rgba(242,195,107,0.5)] transition-all duration-500 ease-out z-[100] flex items-center justify-center animate-bounce cursor-pointer group" onclick="window.open('https://wa.me/905443938692','_blank')">
+    <span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings:'FILL' 1">chat</span>
+    <div class="absolute right-16 bg-primary-container text-on-primary-container px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap font-bold text-sm">WhatsApp</div>
+</div>
+
+<!-- Scroll to Top -->
+<button id="scrollTopBtn" class="fixed bottom-6 left-6 md:bottom-8 md:left-8 bg-primary-container text-white p-3 rounded-full shadow-lg shadow-primary/20 hover:scale-105 hover:shadow-primary/40 transition-all duration-500 ease-out z-[100]" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yukarı çık">
+    <span class="material-symbols-outlined text-2xl">arrow_upward</span>
+</button>
+
+<script>
+// Repeating IntersectionObserver
+var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+        else { e.target.classList.remove('visible'); }
+    });
+}, { threshold: 0.15, rootMargin: '0px 0px -120px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) { revealObserver.observe(el); });
+
+// Navbar scroll behavior
+var nav = document.getElementById('mainNav');
+var topBar = document.getElementById('topBar');
+function updateNav() {
+    var topBarH = topBar.offsetHeight;
+    if (window.scrollY > topBarH) {
+        nav.style.top = '0';
+        nav.style.background = 'rgba(10,15,30,0.92)';
+        nav.style.backdropFilter = 'blur(20px)';
+        nav.style.borderBottom = '1px solid rgba(58,52,40,0.3)';
+        nav.style.boxShadow = '0 20px 40px rgba(7,11,22,0.4)';
+    } else {
+        nav.style.top = topBarH + 'px';
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.borderBottom = 'none';
+        nav.style.boxShadow = 'none';
+    }
+}
+window.addEventListener('scroll', updateNav);
+window.addEventListener('resize', updateNav);
+updateNav();
+
+// Hero Slider
+var slides = document.querySelectorAll('.hero-slide');
+var bullets = document.querySelectorAll('.hero-bullet');
+var currentSlide = 0;
+var slideInterval;
+
+function goToSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    bullets[currentSlide].classList.remove('active');
+    currentSlide = index;
+    if (currentSlide >= slides.length) currentSlide = 0;
+    if (currentSlide < 0) currentSlide = slides.length - 1;
+    slides[currentSlide].classList.add('active');
+    bullets[currentSlide].classList.add('active');
+}
+
+function startSlider() {
+    slideInterval = setInterval(function() { goToSlide(currentSlide + 1); }, 6000);
+}
+
+document.querySelector('.hero-arrow-right').addEventListener('click', function() {
+    clearInterval(slideInterval);
+    goToSlide(currentSlide + 1);
+    startSlider();
+});
+document.querySelector('.hero-arrow-left').addEventListener('click', function() {
+    clearInterval(slideInterval);
+    goToSlide(currentSlide - 1);
+    startSlider();
+});
+bullets.forEach(function(b) {
+    b.addEventListener('click', function() {
+        clearInterval(slideInterval);
+        goToSlide(parseInt(this.dataset.slide));
+        startSlider();
+    });
+});
+startSlider();
+
+// Touch Swipe for Hero Slider
+var touchStartX = 0;
+var touchEndX = 0;
+var heroEl = document.getElementById('hero');
+heroEl.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+heroEl.addEventListener('touchend', function(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    var diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+        clearInterval(slideInterval);
+        if (diff > 0) { goToSlide(currentSlide + 1); }
+        else { goToSlide(currentSlide - 1); }
+        startSlider();
+    }
+});
+
+// Scroll to Top
+var scrollTopBtn = document.getElementById('scrollTopBtn');
+function updateScrollTop() {
+    if (window.scrollY > 600) { scrollTopBtn.classList.add('visible'); }
+    else { scrollTopBtn.classList.remove('visible'); }
+}
+window.addEventListener('scroll', updateScrollTop);
+updateScrollTop();
+
+// Form → WhatsApp
+document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var inputs = this.querySelectorAll('input, select, textarea');
+    var name = inputs[0].value || '';
+    var phone = inputs[1].value || '';
+    var service = inputs[2].value || '';
+    var date = inputs[3].value || '';
+    var time = inputs[4].value || '';
+    var notes = inputs[5].value || '';
+    var msg = 'Merhaba! Ücretsiz keşif talebi göndermek istiyorum.\nAd: ' + name + '\nTelefon: ' + phone + '\nHizmet: ' + service;
+    if (date) msg += '\nTarih: ' + date;
+    if (time) msg += '\nSaat: ' + time;
+    if (notes) msg += '\nNot: ' + notes;
+    window.open('https://wa.me/905443938692?text=' + encodeURIComponent(msg), '_blank');
+});
+
+// Scroll Spy (grouped links)
+var navLinks = document.querySelectorAll('.nav-link');
+var sectionMap = {};
+navLinks.forEach(function(link) {
+    var href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+        var sec = document.getElementById(href.substring(1));
+        if (sec) {
+            if (!sectionMap[href]) sectionMap[href] = { el: sec, links: [] };
+            sectionMap[href].links.push(link);
+        }
+    }
+});
+var spySections = Object.values(sectionMap);
+function updateActiveNav() {
+    var scrollY = window.scrollY + 150;
+    var active = null;
+    spySections.forEach(function(s) { if (s.el.offsetTop <= scrollY) active = s; });
+    navLinks.forEach(function(link) { link.classList.remove('active'); });
+    if (active) { active.links.forEach(function(l) { l.classList.add('active'); }); }
+}
+window.addEventListener('scroll', updateActiveNav);
+updateActiveNav();
+
+// Mobile Menu
+var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+var mobileMenu = document.getElementById('mobileMenu');
+if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        var icon = mobileMenuBtn.querySelector('.material-symbols-outlined');
+        icon.textContent = mobileMenu.classList.contains('hidden') ? 'menu' : 'close';
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.querySelector('.material-symbols-outlined').textContent = 'menu';
+        });
+    });
+}
+</script>
+</body>
+</html>
